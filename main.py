@@ -246,9 +246,9 @@ class Calculadora(BoxLayout):
                     height=dp(50),
                 )
             )
-        for _id, expresion, resultado, fecha in registros:
+        for _id, expresion, resultado in registros:
             b = RoundedButton(
-                text=f"{expresion} = {resultado}\n[size=12sp][color=a8b2c8]{fecha}[/color][/size]",
+                text=f"{expresion} = {resultado}",
                 markup=True,
                 halign="right",
                 valign="middle",
