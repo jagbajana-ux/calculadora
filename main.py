@@ -12,10 +12,13 @@ from kivy.uix.label import Label
 from kivy.uix.popup import Popup
 from kivy.uix.scrollview import ScrollView
 from kivy.uix.textinput import TextInput
+from kivy.utils import platform
 
 import database
 
-Window.size = (360, 640)
+# Solo en computadora: en el celular la app usa toda la pantalla
+if platform not in ("android", "ios"):
+    Window.size = (360, 640)
 Window.clearcolor = (0.09, 0.10, 0.13, 1)
 
 OPERADORES = {
@@ -116,6 +119,7 @@ class Calculadora(BoxLayout):
             text="0",
             font_size="38sp",
             multiline=False,
+            keyboard_mode="managed",
             halign="right",
             background_normal="",
             background_active="",
